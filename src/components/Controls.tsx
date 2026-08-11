@@ -1,0 +1,3 @@
+interface Props { onDrive: (key: string, pressed: boolean) => void; }
+export function Controls({ onDrive }: Props) { const button = (key: string, arrow: string, label: string) => <button aria-label={label} onPointerDown={() => onDrive(key, true)} onPointerUp={() => onDrive(key, false)} onPointerLeave={() => onDrive(key, false)}>{arrow}</button>;
+ return <div className="touch-controls" aria-label="Touch driving controls"><div>{button('ArrowUp', '▲', 'Drive up')}</div><div>{button('ArrowLeft', '◀', 'Drive left')}{button('ArrowDown', '▼', 'Drive down')}{button('ArrowRight', '▶', 'Drive right')}</div></div>; }
